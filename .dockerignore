@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+!.env.example
+.venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+airflow/logs
+airflow/data/source
+airflow/data/work
+airflow/dags/dados
