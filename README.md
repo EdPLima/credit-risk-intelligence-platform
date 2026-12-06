@@ -11,7 +11,8 @@ Este projeto está sendo desenvolvido para apoiar a análise de risco de crédit
 | Apache Airflow | Orquestrar a ingestão dos documentos | DAG de ingestão de políticas implementada |
 | Ollama | Executar os modelos localmente | `bge-m3` usado na ingestão; `qwen3:8b` definido para o futuro fluxo de chat |
 | Qdrant Cloud | Armazenar vetores e trechos das políticas | Indexação implementada; recuperação para consultas ainda não integrada |
-| FastAPI | Expor a futura API de análise | Esqueleto com endpoints de saúde e métricas |
+| FastAPI | Expor os endpoints do backend | Esqueleto com endpoints de saúde e métricas |
+| Streamlit | Fornecer a interface web | Tela inicial com verificação de conectividade; análise ainda não integrada |
 | PostgreSQL e LightGBM | Fornecer dados estruturados e resultados do modelo de crédito | Integração com a API ainda pendente |
 | LangGraph | Coordenar o futuro fluxo de agente | Dependência configurada; fluxo ainda não implementado |
 | Prometheus e Grafana | Coletar e visualizar métricas | Coleta da API e fonte de dados do Grafana configuradas |
@@ -88,6 +89,7 @@ Por padrão, a DAG grava um ponto por chunk na coleção `credit-policy-document
 
 | Serviço | Endereço |
 |---|---|
+| Interface Streamlit | http://localhost:8501 |
 | API FastAPI | http://localhost:8000 |
 | Documentação da API | http://localhost:8000/docs |
 | Airflow | http://localhost:8080 |
@@ -109,6 +111,7 @@ Para executar a ingestão, coloque os PDFs em `airflow/data/source/`, abra o Air
 
 - PDFs sem camada de texto não são processados; OCR ainda não está implementado.
 - A divisão em chunks é baseada em caracteres, não em tokens ou na estrutura semântica do documento.
+- A interface Streamlit ainda não oferece análise de crédito; ela apresenta o estado da API enquanto os endpoints funcionais do backend são desenvolvidos.
 - A consulta RAG, o reranking, o agente LangGraph e a integração da API com o PostgreSQL e o LightGBM ainda estão pendentes.
 - Esta configuração do Compose é destinada ao desenvolvimento local, não à produção. O Ollama usa CPU por padrão e pode exigir bastante memória; sem GPU, a inferência pode ser lenta.
 
